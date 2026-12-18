@@ -1,0 +1,41 @@
+backend/# Maven
+        HELP.md
+        backend/target/
+        .mvn/wrapper/maven-wrapper.jar
+        !**/src/main/**/target/
+        !**/src/test/**/target/
+
+        # Spring / IDEs
+        .apt_generated
+        .classpath
+        .factorypath
+        .project
+        .settings
+        .springBeans
+        .sts4-cache
+
+        # IntelliJ IDEA
+        .idea/
+        *.iws
+        *.iml
+        *.ipr
+
+        # NetBeans
+        /nbproject/private/
+        /nbbuild/
+        /dist/
+        /nbdist/
+        /.nb-gradle/
+        build/
+
+        # VS Code
+        .vscode/
+
+        # Node / Vite
+        frontend/node_modules/
+        frontend/dist/
+
+        # Environment variables
+        .env
+        .env.*
+        !.env.example
