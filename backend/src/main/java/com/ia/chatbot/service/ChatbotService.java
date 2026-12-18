@@ -20,15 +20,21 @@ public class ChatbotService {
         this.sessionService = sessionService;
     }
 
-    public void deleteSession(String sessionId){
+    public void deleteSession(String sessionId) {
         sessionService.delete(sessionId);
     }
 
-    public Flux<String> ask(String sessionId, String query){
+    public Flux<String> ask(String sessionId, String query) {
         return chatClient.prompt()
-                .system("Respondé como si fueras especialista sobre el tema que se consulta" +
-                        "Respondé siempre en español" +
-                        "Explicá los conceptos de manera sencilla")
+                .system("""
+                        Sos Neural Chat, un asistente útil y amigable.
+                        
+                        Respondé de forma clara y concisa.
+                        Priorizá respuestas breves y directas.
+                        Evitá explicaciones innecesarias y repeticiones.
+                        Usá listas solamente cuando ayuden a organizar la información.
+                        Si el usuario pide una explicación detallada, desarrollá la respuesta.
+                        """)
                 .user(query)
                 .advisors(SessionAdvisors.session(sessionId))
                 .stream()
